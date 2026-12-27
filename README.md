@@ -51,7 +51,7 @@ You can see a running version of this project at [https://suatsulun.com](https:/
 - **Async click counting.** Each redirect sends an incrementation to the Redis connected to the shortId, and a worker checks those incrementations and add them in one minute batches to the database.
 - **Sliding 30-day TTL.** URLs expire 30 days after last access. A daily worker checks the expiration dates everyday at 3:00 AM and deletes the ones that are expired.
 - **Cookie-based JWT auth.** Authentication is checked via an HTTP-only cookie.
-- **Rate limiting.** There is a global 100 requests per minute limiter and also a 10 requests per 15 minutes limiter for login/register routes.
+- **Rate limiting.** There is a global 100 requests per minute limiter and also a 10 failed attempts per 15 minutes limiter for login/register routes. One address can create 5 accounts a day, and one account can create 30 links an hour.
 - **Structured logging.** Logging is done by Pino.
 - **Two-stage Docker builds.** Production docker runs the NGINX inside the frontend but the development docker sets a separate NGINX container to handle the proxies.
 

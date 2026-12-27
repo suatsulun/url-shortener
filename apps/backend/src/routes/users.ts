@@ -16,13 +16,14 @@ import {
   updateProfileSchema,
   changePasswordSchema,
 } from "../validation/userSchemas.js";
-import { authLimiter } from "../middleware/rateLimiter.js";
+import { authLimiter, registerLimiter } from "../middleware/rateLimiter.js";
 
 const router = Router();
 
 router.post(
   "/register",
   authLimiter,
+  registerLimiter,
   validate({ schema: registerSchema, source: "body" }),
   register,
 );

@@ -7,6 +7,7 @@ import {
   triggerCleanup,
   getUserUrls,
 } from "../controllers/urlController.js";
+import { shortenLimiter } from "../middleware/rateLimiter.js";
 import validate from "../middleware/validate.js";
 import {
   shortenUrlSchema,
@@ -18,6 +19,7 @@ const router = Router();
 router.post(
   "/shorten",
   authenticate,
+  shortenLimiter,
   validate({ schema: shortenUrlSchema, source: "body" }),
   shortenUrl,
 );
